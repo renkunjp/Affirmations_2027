@@ -1,0 +1,59 @@
+*{box-sizing:border-box;margin:0}
+@property --glow{syntax:"<color>";inherits:true;initial-value:#f2c464}
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+html,body{height:100%}
+body{background:#0b0826;color:#fff6e4;font-family:Nunito,system-ui,sans-serif}
+/* full screen, no phone frame; content stays in a centred column */
+.phone{--glow:#f2c464;--u:min(1vw,4.6px);position:relative;overflow:hidden;width:100%;height:100vh;height:100dvh;min-height:520px;
+  display:flex;flex-direction:column;align-items:center;transition:--glow .8s;
+  padding:calc(env(safe-area-inset-top) + 3vh) max(22px,calc(50% - 220px)) calc(env(safe-area-inset-bottom) + 9vh);
+  background:linear-gradient(#0b0826 0,#24165c 38%,#6a2c7a 68%,#d9667a 86%,#ffb37a 100%)}
+.aurora,.aurora i,#sky,#fx,.moon,.hills,.train{position:absolute;pointer-events:none}
+.aurora,#sky,#fx{inset:0;width:100%;height:100%}
+.aurora i{width:90vmax;height:24vmax;border-radius:50%;filter:blur(50px);mix-blend-mode:screen;opacity:.55;animation:wave 11s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#27e0c4;top:2%;left:-35vmax;rotate:-20deg}
+.aurora i:nth-child(2){background:#5b6dff;top:28%;right:-40vmax;rotate:25deg;animation-delay:-4s}
+.aurora i:nth-child(3){background:var(--glow);top:30%;left:calc(50% - 45vmax);animation-delay:-7s}
+@keyframes wave{to{transform:translate(12vw,6vh) scale(1.25,.8)}}
+.moon{width:calc(var(--u)*16);aspect-ratio:1;border-radius:50%;top:3%;right:4%;
+  background:radial-gradient(circle at 65% 35%,#e9cf98 0 8%,#0000 9%),radial-gradient(circle at 40% 68%,#e9cf98 0 12%,#0000 13%),#fff1cc;
+  box-shadow:0 0 30px #ffe3a3,0 0 90px #ffb37a99}
+.hills{left:0;right:0;bottom:0;height:17vh;background:#1b1142;
+  clip-path:polygon(0 55%,12% 25%,24% 60%,38% 10%,52% 55%,66% 30%,80% 62%,91% 20%,100% 45%,100% 100%,0 100%)}
+.train{bottom:2vh;left:0;display:flex;gap:4px;animation:ride 14s linear infinite}
+.train b{width:96px;height:26px;border-radius:6px;background:repeating-linear-gradient(90deg,#0000 0 8px,#ffd97a 8px 18px,#0000 18px 22px) center/100% 10px no-repeat,#0a0720}
+.train b:last-child{border-radius:6px 22px 6px 6px}
+@keyframes ride{from{transform:translateX(-420px)}to{transform:translateX(100vw)}}
+h1{position:relative;font:600 calc(var(--u)*14) Fraunces,Georgia,serif;
+  background:linear-gradient(#fff8e0,#ffc85c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #ffc85c88)}
+.stage{position:relative;flex:1;width:100%;min-height:0;display:grid;place-items:center;perspective:900px}
+.stage>*{grid-area:1/1}
+.ring{width:min(calc(var(--u)*48),28vh);aspect-ratio:1;position:relative;transform-style:preserve-3d;transition:opacity .35s}
+.ring img{position:absolute;inset:0;width:100%;filter:drop-shadow(0 8px 10px #0008)}
+.winner{width:min(calc(var(--u)*82),43vh);opacity:0;filter:drop-shadow(0 0 30px var(--glow))}
+.done .ring{opacity:0}
+.done .winner{opacity:1;animation:pop .8s cubic-bezier(.2,1.6,.4,1),float 3.5s ease-in-out .8s infinite}
+@keyframes pop{from{transform:scale(.4) rotateY(-180deg)}}
+@keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+/* glowing frame with a light running round it */
+.card{position:relative;width:100%;min-height:7.5em;display:grid;place-items:center;text-align:center;padding:28px 26px;
+  font:600 clamp(1.15rem,calc(var(--u)*5.8),1.55rem)/1.45 Fraunces,Georgia,serif;text-wrap:balance;text-shadow:0 2px 8px #000a;
+  border:3px solid transparent;border-radius:28px;animation:run 4s linear infinite;
+  background:linear-gradient(160deg,#2b1b63ee,#140d38ee) padding-box,conic-gradient(from var(--spin),#ffd97a,#ff7eb3,#8ea8ff,#4ff0d0,#ffd97a) border-box;
+  box-shadow:0 0 28px color-mix(in srgb,var(--glow) 65%,transparent)}
+@keyframes run{to{--spin:360deg}}
+.card::before,.card::after{content:"✦";position:absolute;left:50%;translate:-50% 0;font-size:1.5rem;color:#ffe29a;text-shadow:0 0 12px #ffc85c}
+.card::before{top:-.9em}
+.card::after{bottom:-.9em}
+.card span{opacity:0;animation:word .5s forwards}
+@keyframes word{from{opacity:0;filter:blur(6px)}to{opacity:1}}
+button{position:relative;margin:26px 0 0;width:100%;padding:17px;border:2px solid #fff3cf;border-radius:99px;cursor:pointer;
+  font:800 1.12rem Nunito,system-ui,sans-serif;color:#3a1c05;background:linear-gradient(90deg,#ffe29a,#ffb86b,#ff8fab,#ffe29a) 0/300% 100%;
+  box-shadow:0 5px 0 #8c3f55,0 8px 30px #ff9d7a88;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #8c3f55}
+button:disabled{opacity:.65;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#fx{z-index:2}
+@media (prefers-reduced-motion:reduce){.aurora i,.train,.card,button,.done .winner{animation:none}.train{display:none}}
+
